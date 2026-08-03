@@ -64,4 +64,18 @@ Publique o resultado como um artifact HTML em formato de boletim.
 A rotina é executada via Routine (scheduled trigger) do Claude Code
 Remote, com `cron_expression = "0 11 * * *"` (11:00 UTC = 8h em
 America/Sao_Paulo), `create_new_session_on_fire = true` e notificações de
-push/e-mail habilitadas.
+push/e-mail habilitadas. Fontes são apenas públicas/web — sem leitura de
+caixa de entrada.
+
+### Sobre incluir newsletters por e-mail (Gmail)
+
+Testado e descartado por ora: nesta organização, Routines com sessão nova
+a cada disparo (`create_new_session_on_fire = true`) não podem carregar
+conectores MCP (ex.: Gmail) — a API rejeita o parâmetro `connectors`. A
+única forma de ler e-mail seria vincular a rotina a uma sessão existente
+(sem `create_new_session_on_fire`), mas aí perde-se a notificação de
+push/e-mail de conclusão (a API só permite notificações em rotinas de
+sessão nova). Optou-se por manter o esquema atual (só web, com aviso).
+Se quiser revisitar, alternativas: (a) trocar para sessão vinculada e
+abrir mão do aviso, ou (b) criar a rotina com conector pela UI de Routines
+do claude.ai, se ela suportar essa combinação.
