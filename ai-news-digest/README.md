@@ -1,0 +1,67 @@
+# AI News Digest — Boletim diário de IA
+
+Especificação da rotina automática que resume as principais notícias de
+Inteligência Artificial das últimas 24h, todos os dias às 8h (horário de
+Brasília).
+
+## Configuração
+
+- **Frequência:** diária, 8h (America/Sao_Paulo, UTC-3)
+- **Entrega:** publicação de um artifact HTML (estilo boletim), em sessão
+  nova a cada execução, com notificação push/e-mail quando ficar pronto
+- **Prioridade:** impacto real sobre hype
+
+## Fontes
+
+### Releases oficiais
+- OpenAI
+- Anthropic
+- Google DeepMind
+- Meta AI
+- Mistral
+
+### Internacional (EUA, Europa, Ásia)
+1. MIT Technology Review (EUA)
+2. The Information (EUA — bastidores/funding)
+3. VentureBeat AI (EUA — lançamentos enterprise)
+4. TechCrunch AI (EUA)
+5. Wired AI (EUA)
+6. Sifted (Europa — startups/IA europeia)
+7. Euronews Tech/AI (Europa)
+8. Nikkei Asia (Ásia — negócios/IA)
+9. South China Morning Post Tech (Ásia — China: DeepSeek, Alibaba, Qwen etc.)
+10. RadarAI (foco em modelos chineses open-source: DeepSeek, Qwen, Kimi, GLM)
+
+### Brasil
+1. CNN Brasil (seção IA)
+2. AI Factory News (Distrito)
+3. IAí? (newsletter O Globo)
+4. MIT Technology Review Brasil
+5. Olhar Digital (seção IA)
+6. Startups.com.br (cobertura IA)
+7. Exame (newsletter IA)
+8. TecMundo (seção IA)
+9. Valor Econômico (IA/tecnologia)
+10. AI Drop (newsletter)
+
+## Prompt da rotina
+
+```
+Todo dia às 8h, busque e resuma as principais notícias sobre IA das
+últimas 24h. Fontes prioritárias: releases oficiais da OpenAI, Anthropic,
+Google DeepMind, Meta AI e Mistral; fontes internacionais — MIT Technology
+Review, The Information, VentureBeat AI, TechCrunch AI, Wired, Sifted,
+Euronews Tech, Nikkei Asia, South China Morning Post Tech, RadarAI; fontes
+Brasil — CNN Brasil, AI Factory News, IAí?, MIT Technology Review Brasil,
+Olhar Digital, Startups.com.br, Exame, TecMundo, Valor Econômico, AI Drop.
+Organize o resumo em 3 blocos: Releases oficiais, Internacional, Brasil.
+Máximo 2 linhas por notícia, com link. Priorize impacto real sobre hype.
+Publique o resultado como um artifact HTML em formato de boletim.
+```
+
+## Automação
+
+A rotina é executada via Routine (scheduled trigger) do Claude Code
+Remote, com `cron_expression = "0 11 * * *"` (11:00 UTC = 8h em
+America/Sao_Paulo), `create_new_session_on_fire = true` e notificações de
+push/e-mail habilitadas.
