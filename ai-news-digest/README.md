@@ -59,6 +59,25 @@ Máximo 2 linhas por notícia, com link. Priorize impacto real sobre hype.
 Publique o resultado como um artifact HTML em formato de boletim.
 ```
 
+## Design visual
+
+O layout aprovado (amostra em `template.html`, mesmo arquivo que a rotina
+usa como referência de estrutura HTML/CSS):
+
+- **Fundo branco** no modo claro (`--paper: #FFFFFF`); modo escuro em
+  `#15181B`, alternando via `prefers-color-scheme` + `data-theme`.
+- Masthead centralizado: eyebrow mono, título serif ("AI News Digest"),
+  uma barra **tricolor** de 66×4px (uma cor por bloco) e subtítulo mono
+  com a data.
+- Cada bloco tem cor própria: **Releases oficiais** verde `#146B5C`,
+  **Internacional** azul-índigo `#33447A`, **Brasil** âmbar `#9C5216`
+  (tons mais claros no modo escuro).
+- Cada notícia é um **card** branco com sombra sutil, borda esquerda de
+  3px na cor do bloco, selo (pill) mono com o nome da fonte, texto de até
+  2 linhas e link mono com seta "→".
+- Tipografia: serif (ui-serif/Georgia) para título e cabeçalhos de bloco,
+  sans-serif do sistema para o corpo, monoespaçada para rótulos e links.
+
 ## Automação
 
 A rotina é executada via Routine (scheduled trigger) do Claude Code
@@ -79,3 +98,6 @@ sessão nova). Optou-se por manter o esquema atual (só web, com aviso).
 Se quiser revisitar, alternativas: (a) trocar para sessão vinculada e
 abrir mão do aviso, ou (b) criar a rotina com conector pela UI de Routines
 do claude.ai, se ela suportar essa combinação.
+
+O prompt da rotina (`update_trigger`) inclui a especificação visual acima
+diretamente, para que cada edição gerada siga o mesmo design aprovado.
